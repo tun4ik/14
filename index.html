@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДЛЯ ЛЮБИБИМОЙ ДИАНОЧКИ💝</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI, sans-serif;
+background:#ff6fa5;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* ЭКРАНЫ */
+.screen{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+opacity:0;
+pointer-events:none;
+transition:0.6s;
+}
+
+.active{
+opacity:1;
+pointer-events:auto;
+}
+
+/* ТЕКСТ */
+h1, h2, p{
+opacity:0;
+transform:translateY(30px);
+animation:textFloat 1.5s ease forwards;
+}
+
+.screen.active h1,
+.screen.active h2,
+.screen.active p{
+animation-delay:0.3s;
+}
+
+h1{
+animation:textFloat 1.5s ease forwards, pulse 2s infinite 2s;
+}
+
+@keyframes textFloat{
+0%{opacity:0; transform:translateY(30px);}
+100%{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+/* КНОПКИ */
+button{
+padding:15px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+background:white;
+color:#ff2f6d;
+transition:0.2s;
+}
+
+button:active{
+transform:scale(0.95);
+}
+
+/* СЕРДЕЧКИ */
+.heart{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:fall linear forwards;
+z-index:0;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen active" id="screen1">
+<h1>С ДНЕЁМ РАССТРЕЛА ЧИКАТИЛА, КРОШКА МАЯ 💝</h1>
+<p>
+Я ХОЧУ СКАЗАТЬ ТЕБЕ ЛЮБИМАЯ ЧТО ОЧЕНЬ ТЕБЯ ЛЮБЛЮ И ПРОСТО ОБОЖАЮ ТЕБЯ ❤️
+</p>
+<button onclick="nextScreen(2)">КЛАЦНИ ЧТОБЫ ПРОДОЛЖИТЬ 😏</button>
+</div>
+
+<div class="screen" id="screen2">
+<h2>Я ЛЮБЛЮ ТЕБЯ ЗА ТО ЧТО ТЫ ???? </h2>
+<p>
+АХУЕННАЯ 😌 <br><br>
+АПИЗДАТЕЛНЬАЯ 😍 <br><br>
+ПРОСТА САМАЯ ЛУЧШАЯ ❤️
+</p>
+<button onclick="nextScreen(3)">ДЕМДАЛЬШЕ)))) 🔥</button>
+</div>
+
+<div class="screen" id="screen3">
+<h2>ДАВАЙ ПОМЕЧТАЕМ 🌍</h2>
+<p>
+ПЕРВОЕ МЕСТО ГДЕ МЫ ВСТРЕТИМСЯ - ПОЛЬША 🇵🇱 <br><br>
+КОГДА Я ТЕБЯ ВСТРЕЧУ Я ТЕБЯ ОЧЕНЬ СИЛЬНА ОБНИМУ И НЕ ОТПУЩУ БОЛЬШЕ НИКОГДА 🤍
+</p>
+<button onclick="nextScreen(4)">РУБРИКА ВОПРОСИКИ 😏</button>
+</div>
+
+<div class="screen" id="screen4">
+<h2>НАСКОКА ТЫ МЯ ЛЮБИШ ???? 😏</h2>
+<button onclick="showAnswer()">ОЧЕНЬ СИЛЬНА 💕</button>
+<button onclick="showAnswer()">ПЗДЦ КАК СИЛЬНА😍</button>
+
+<p id="answer" style="display:none; margin-top:20px;">
+Я ШАРЮ ПОТОМУ ЧТО Я ТЕБЯ ЛЮБЛЮ ЕЩЕ СИЛЬНЕЙ И ТЫ ЕЩЕ ТАМ ДЫШИШЬ??
+</p>
+
+
+
+</div>
+
+<script>
+function nextScreen(num){
+document.querySelectorAll('.screen').forEach(s=>{
+s.classList.remove('active');
+});
+document.getElementById('screen'+num).classList.add('active');
+}
+
+function showAnswer(){
+document.getElementById("answer").style.display="block";
+}
+
+function playMusic(){
+var audio=document.getElementById("music");
+audio.play().catch(function(){
+alert("Музыка не найдена. Проверь название файла.");
+});
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
